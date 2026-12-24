@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Crocoboom: the pass-the-bomb word game</title>
+  <meta name="description" content="A party word game for pairs. Get your partner to guess the word, snap the jaws shut and pass the phone before the bomb goes off.">
+  <meta name="theme-color" content="#54b043">
+  <meta property="og:title" content="Crocoboom">
+  <meta property="og:description" content="Guess the word, pass the croc, don't be holding it when it blows. A party game for pairs on one phone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ashkanans.github.io/crocodile/">
+  <meta property="og:image" content="https://ashkanans.github.io/crocodile/icons/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Crocoboom">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-view="home" data-team="green">
+
+  <!-- Inside of the mouth -->
+  <div class="mouth">
+    <div class="throat"></div>
+    <div class="tongue"></div>
+    <div class="bomb" aria-hidden="true">
+      <div class="swing">
+        <svg viewBox="0 0 120 190" width="120" height="190">
+          <path d="M60 0V84" stroke="#f7a9a4" stroke-width="7" stroke-linecap="round"/>
+          <path d="M66 86C74 68 92 66 98 78" fill="none" stroke="#f3e2b8" stroke-width="6" stroke-linecap="round"/>
+          <g class="spark"><path d="M99 58l5 13 13-5-6 13 11 8-14 3 1 14-10-10-11 8 3-13-13-5 13-5-4-13 9 8z" fill="#ffd23f"/><circle cx="100" cy="82" r="6" fill="#fff6dc"/></g>
+          <rect x="45" y="82" width="30" height="18" rx="5" fill="#3a2a35"/>
+          <circle cx="60" cy="138" r="46" fill="#1b1118"/>
+          <path d="M28 126c4-13 12-20 22-23" fill="none" stroke="#6d5a68" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <span id="countdown"></span>
+      </div>
+    </div>
+
+    <!-- Home -->
+    <section class="screen on-tongue" data-for="home">
+      <h1 class="logo">Croco<br>boom</h1>
+    </section>
+
+    <!-- Turn -->
+    <section class="screen on-tongue" data-for="turn">
+      <p id="word" class="word"></p>
+      <p id="clue" class="clue"></p>
+    </section>
+
+    <!-- Setup -->
+    <section class="screen scroll" data-for="setup">
+      <form id="setup" autocomplete="off">
+        <div class="group">
+          <h2>Who's playing?</h2>
+          <div id="teams"></div>
+          <div class="row">
+            <button type="button" class="ghost" id="addTeam">Add a pair</button>
+            <button type="button" class="ghost" id="shuffle">Shuffle pairs</button>
+          </div>
+        </div>
+        <fieldset class="group">
+          <legend>Words</legend>
+          <p class="hint">Pick one or mix them.</p>
+          <div class="seg" id="levels">
+            <label><input type="checkbox" name="level" value="easy"><span><b>Easy</b><i>penguin</i></span></label>
+            <label><input type="checkbox" name="level" value="medium"><span><b>Medium</b><i>traffic jam</i></span></label>
+            <label><input type="checkbox" name="level" value="hard"><span><b>Hard</b><i>déjà vu</i></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Clues</legend>
+          <div class="seg">
+            <label><input type="radio" name="clue" value="any"><span><b>Anything</b><i>talk or act</i></span></label>
+            <label><input type="radio" name="clue" value="act"><span><b>Act it</b><i>no talking</i></span></label>
+            <label><input type="radio" name="clue" value="say"><span><b>Describe it</b><i>no acting</i></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Fuse</legend>
+          <div class="seg">
+            <label><input type="radio" name="fuse" value="45"><span><b>Short</b><i>about 45 s</i></span></label>
+            <label><input type="radio" name="fuse" value="75"><span><b>Medium</b><i>about 75 s</i></span></label>
+            <label><input type="radio" name="fuse" value="120"><span><b>Long</b><i>about 2 min</i></span></label>
+          </div>
+          <div class="seg two">
+            <label><input type="radio" name="timer" value="secret"><span><b>Secret</b><i>listen to the ticking</i></span></label>
+            <label><input type="radio" name="timer" value="visible"><span><b>Countdown</b><i>see the seconds</i></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Teeth per pair</legend>
+          <p class="hint">A bomb knocks out 3, a skip costs 1. The game ends when a croc has none left.</p>
+          <div class="seg">
+            <label><input type="radio" name="teeth" value="6"><span><b>6</b><i>quick game</i></span></label>
+            <label><input type="radio" name="teeth" value="10"><span><b>10</b><i>normal</i></span></label>
+            <label><input type="radio" name="teeth" value="14"><span><b>14</b><i>long game</i></span></label>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Final -->
+    <section class="screen scroll" data-for="final">
+      <div class="finale">
+        <h2 id="winner" class="winner"></h2>
+        <ol id="finalBoard" class="board"></ol>
+        <dl id="stats" class="stats"></dl>
+      </div>
+    </section>
+  </div>
+
+  <!-- Jaws -->
+  <div class="jaw upper">
+    <div class="scales"></div>
+    <div class="nostrils" aria-hidden="true"><i></i><i></i></div>
+    <div class="jaw-copy" data-for="closed" aria-live="polite">
+      <p id="passLabel" class="small"></p>
+      <p id="passName" class="big"></p>
+    </div>
+    <div class="teeth" id="upperTeeth" aria-hidden="true"></div>
+  </div>
+
+  <div class="jaw lower">
+    <div class="scales"></div>
+    <div class="teeth" id="lowerTeeth" aria-hidden="true"></div>
+    <div class="jaw-ui" data-for="home">
+      <button class="tooth-btn" id="play">Play</button>
+      <button class="skin-btn" id="howto">How to play</button>
+    </div>
+    <div class="jaw-ui" data-for="setup">
+      <button class="tooth-btn" id="start">Start the game</button>
+    </div>
+    <div class="jaw-ui" data-for="closed">
+      <button class="tooth-btn" id="open">Open wide</button>
+      <p id="guessLine" class="under"></p>
+    </div>
+    <div class="jaw-ui" data-for="turn">
+      <button class="tooth-btn" id="gotit">Got it! Pass the croc</button>
+      <button class="skin-btn" id="skip">Skip, lose 1 tooth</button>
+    </div>
+    <div class="jaw-ui" data-for="final">
+      <button class="tooth-btn" id="again">Play again</button>
+      <button class="skin-btn" id="change">Change setup</button>
+    </div>
+  </div>
+
+  <div class="eyes" aria-hidden="true">
+    <div class="eye"><i class="pupil"></i><b class="lid"></b></div>
+    <div class="eye"><i class="pupil"></i><b class="lid"></b></div>
+  </div>
+
+  <header class="topbar">
+    <button class="icon-btn" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="round" class="round"></span>
+    <button class="icon-btn" id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.5 9.500z" class="fill"/><path class="on" d="M15.5 9a4.5 4.5 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button class="icon-btn" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+  </header>
+
+  <!-- Explosion -->
+  <section class="boom" id="boom" aria-live="assertive">
+    <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"><path id="burstA"/><path id="burstB"/><path id="burstC"/></svg>
+    <div class="boom-copy">
+      <h2>Boom!</h2>
+      <p id="boomWho" class="boom-who"></p>
+      <p id="boomWord" class="boom-word"></p>
+      <ol id="boomBoard" class="board"></ol>
+      <button class="ink-btn" id="next">Next bomb</button>
+    </div>
+  </section>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+</main>
+
+<dialog id="rules">
+  <h2>How to play</h2>
+  <ol class="steps">
+    <li><b>Sit so the pairs alternate.</b> One phone goes round the table. It is a crocodile, and it has swallowed a bomb.</li>
+    <li><b>Open the jaws.</b> Only you see the word. Get your partner to say it, without saying any part of it yourself.</li>
+    <li><b>Guessed? Snap and pass.</b> Hit the button and hand the croc to the next pair. The fuse keeps burning.</li>
+    <li><b>Stuck? Skip.</b> You get a new word, but it costs your pair a tooth.</li>
+    <li><b>Boom.</b> Whoever holds the croc when it blows loses 3 teeth. When a pair has no teeth left, the pair with the most teeth wins.</li>
+  </ol>
+  <form method="dialog"><button class="ink-btn">Got it</button></form>
+</dialog>
+
+<dialog id="paused">
+  <h2>Paused</h2>
+  <p>The fuse has stopped. The word is hidden until you carry on.</p>
+  <button class="ink-btn" id="resume">Carry on</button>
+  <button class="line-btn" id="quit">Quit this game</button>
+</dialog>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
