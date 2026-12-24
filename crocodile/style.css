@@ -154,6 +154,8 @@ button:disabled { opacity: .5; cursor: default; }
 .pair button svg { width: 20px; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; }
 .row { display: flex; gap: 10px; }
 .ghost { flex: 1; min-height: 48px; border-radius: 14px; border: 3px solid var(--tongue-d); color: var(--tooth); font-weight: 700; }
+.ghost.wide { width: 100%; margin-top: 8px; }
+.help { margin: 10px 0 0; }
 .ghost:active { background: var(--tongue-d); }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .seg.two { grid-template-columns: 1fr 1fr; margin-top: 8px; }

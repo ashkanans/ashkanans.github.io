@@ -1,5 +1,5 @@
-import { WORDS } from './words.js';
-import { sound } from './sound.js';
+import { WORDS } from './words.js?v=2';
+import { sound } from './sound.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
@@ -24,7 +24,13 @@ const seen = store.get('seen', { easy: [], medium: [], hard: [] });
 let game = null;
 
 /* ---------- helpers ---------- */
-const rand = (n) => Math.floor(Math.random() * n);
+const rand = (n) => {
+  if (!window.crypto?.getRandomValues) return Math.floor(Math.random() * n);
+  const limit = Math.floor(2 ** 32 / n) * n; // redraw above this, so every word is equally likely
+  const box = new Uint32Array(1);
+  do crypto.getRandomValues(box); while (box[0] >= limit);
+  return box[0] % n;
+};
 const pick = (list) => list[rand(list.length)];
 const shuffled = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -175,7 +181,8 @@ function goSetup() { game = null; drawTeeth(Array(+setup.teeth).fill(true)); $('
 /* ---------- words ---------- */
 function drawWord() {
   const level = pick(setup.levels);
-  let left = WORDS[level].filter((w) => !seen[level].includes(w));
+  const used = new Set(seen[level]);
+  let left = WORDS[level].filter((w) => !used.has(w)); // nothing repeats until the whole deck has been played
   if (!left.length) { seen[level] = []; left = WORDS[level]; }
   const word = pick(left);
   seen[level].push(word);
@@ -495,6 +502,14 @@ $('pause').onclick = pause;
 $('resume').onclick = resume;
 $('quit').onclick = () => { stage.classList.remove('paused'); $('paused').close(); stage.dataset.panic = 0; letSleep(); goSetup(); };
 $('sound').onclick = () => { const on = !sound.on; sound.on = on; store.set('sound', on); $('sound').setAttribute('aria-pressed', on); if (on) { sound.unlock(); sound.pop(); } };
+
+$('testSound').onclick = () => {
+  if (!sound.on) $('sound').click();
+  sound.unlock();
+  sound.test();
+  buzz([20, 200, 20, 200, 20]);
+  $('soundHelp').hidden = false;
+};
 
 sound.on = store.get('sound', true);
 $('sound').setAttribute('aria-pressed', sound.on);

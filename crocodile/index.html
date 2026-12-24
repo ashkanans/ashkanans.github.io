@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main id="stage" data-view="home" data-team="green">
@@ -92,6 +92,8 @@
             <label><input type="radio" name="timer" value="secret"><span><b>Secret</b><i>listen to the ticking</i></span></label>
             <label><input type="radio" name="timer" value="visible"><span><b>Countdown</b><i>see the seconds</i></span></label>
           </div>
+          <button type="button" class="ghost wide" id="testSound">Test the sound</button>
+          <p class="hint help" id="soundHelp" role="status" hidden>You should hear ticking, then a bang. If not, turn up the volume while it plays, check that no headphones or speaker are connected, and switch silent mode off.</p>
         </fieldset>
         <fieldset class="group">
           <legend>Teeth per pair</legend>
@@ -196,6 +198,6 @@
   <button class="line-btn" id="quit">Quit this game</button>
 </dialog>
 
-<script type="module" src="game.js"></script>
+<script type="module" src="game.js?v=2"></script>
 </body>
 </html>
